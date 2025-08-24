@@ -1,5 +1,5 @@
-<!DOCTYPE html> 
-<html lang="en">.  
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -472,7 +472,7 @@
             </div>
 
             <div class="flex justify-center">
-                <form class="bg-gray-700 rounded-lg p-8 shadow-lg w-full max-w-md">
+                <form id="contactForm" class="bg-gray-700 rounded-lg p-8 shadow-lg w-full max-w-md">
                     <div class="mb-4">
                         <label class="block text-gray-400 mb-2" for="name">Name</label>
                         <input class="w-full p-2 rounded bg-gray-600 text-gray-300" type="text" id="name" required>
@@ -485,8 +485,15 @@
                         <label class="block text-gray-400 mb-2" for="message">Message</label>
                         <textarea class="w-full p-2 rounded bg-gray-600 text-gray-300" id="message" rows="4" required></textarea>
                     </div>
-                    <button class="w-full bg-blue-600 hover:bg-blue-700 rounded-md py-2 font-medium transition">Send Message</button>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 rounded-md py-2 font-medium transition">Send Message</button>
                 </form>
+            </div>
+            <!-- Popup message -->
+            <div id="popupMsg" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 hidden">
+                <div class="bg-gray-800 text-white px-8 py-6 rounded shadow-lg text-center">
+                    <p>Successfully sent!</p>
+                    <button onclick="document.getElementById('popupMsg').classList.add('hidden')" class="mt-4 px-4 py-2 bg-blue-600 rounded hover:bg-blue-700">Close</button>
+                </div>
             </div>
         </div>
     </section>
@@ -502,7 +509,40 @@
             </div>
         </div>
     </footer>
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <!-- Add Firestore SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOVDpLbWNrMyWtQ8O956fLEJA6wGoLWow",
+            authDomain: "portfolio-aab7e.firebaseapp.com",
+            projectId: "portfolio-aab7e",
+            storageBucket: "portfolio-aab7e.firebasestorage.app",
+            messagingSenderId: "832574021773",
+            appId: "1:832574021773:web:f63ecd66f7bc1addd282c4"
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            try {
+                await db.collection('contacts').add({ name, email, message, timestamp: new Date() });
+                document.getElementById('contactForm').reset();
+                document.getElementById('popupMsg').classList.remove('hidden');
+            } catch (err) {
+                alert('Failed to send. Please try again.');
+            }
+        });
+    </script>
+    <script>
+        // ...existing mobile menu script if any...
+    </script>
 </body>
 </html>
-
-
